@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: default_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pg-data/:/var/lib/postgresql/data/
