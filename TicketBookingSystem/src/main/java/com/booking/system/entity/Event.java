@@ -20,7 +20,7 @@ import java.util.UUID;
 @Setter
 @Entity
 @Table(name = "events")
-class Event {
+public class Event {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;

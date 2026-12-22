@@ -69,4 +69,14 @@ SELECT username, bookings.booking_id, seat_number
 FROM users
          CROSS JOIN bookings
          CROSS JOIN tickets
-WHERE users.username = 'bob'
+WHERE users.username = 'bob';
+
+
+--------------------------
+SELECT pid AS waiting_pid,
+       pg_blocking_pids(pid) AS blocking_pids
+FROM pg_stat_activity
+WHERE datname = current_database()
+  AND state = 'active'
+  AND pid <> pg_backend_pid()
+  AND query ILIKE '%UPDATE%tickets%A5%';

@@ -23,4 +23,7 @@ ROLLBACK;
 SELECT users.username, tickets.booking_id, tickets.seat_number
 FROM tickets
          JOIN public.bookings ON tickets.booking_id = bookings.booking_id
-         JOIN public.users ON bookings.user_id = users.user_id
+         JOIN public.users ON bookings.user_id = users.user_id;
+
+
+SELECT pg_backend_pid();
